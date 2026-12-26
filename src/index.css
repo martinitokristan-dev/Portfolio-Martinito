@@ -1,27 +1,37 @@
 :root {
-  /* Default Dark Mode Variables */
-  --bg-color: #000000;
-  --card-bg: rgba(10, 10, 10, 0.95);
-  --text-primary: #ffffff;
-  --text-secondary: #ffffff;
-  --accent-color: #3b82f6;
-  --accent-glow: rgba(59, 130, 246, 0.5);
-  --glass-border: rgba(255, 255, 255, 0.25);
-  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
-  --gradient-overlay: none;
+  --font-main: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-dots: 'Doto Variable', ui-monospace, monospace;
+  --header-height: 76px;
+  --tabbar-height: 0px;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15132a;
+  --surface: #1f1c3b;
+  --line: #3a3563;
+  --text: #ece8fa;
+  --muted: #aca6cc;
+  --accent: #bba6ff;
+  --on-accent: #15132a;
+  --warm: #ff9e6d;
 }
 
 [data-theme='light'] {
-  --bg-color: #ffffff;
-  --card-bg: rgba(255, 255, 255, 1);
-  --text-primary: #000000;
-  --text-secondary: #000000;
-  --accent-color: #0284c7;
-  --accent-glow: rgba(2, 132, 199, 0.3);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --card-shadow: none;
-  --gradient-overlay: none;
+  color-scheme: light;
+  --bg: #eeebf8;
+  --surface: #fbfaff;
+  --line: #cbc5e2;
+  --text: #17142e;
+  --muted: #57517a;
+  --accent: #5b3fd1;
+  --on-accent: #ffffff;
+  --warm: #a8400d;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 * {
@@ -32,63 +42,113 @@
 
 body {
   font-family: var(--font-main);
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
-  /* Subtle gradient background */
-  background-image: var(--gradient-overlay);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: clip;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+/* Slides wait past the window edge. Clipping here stops phones zooming out to fit them. */
 #root {
-  min-height: 100vh;
-  display: flex;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+/* Doto is a dot-matrix face: it needs size and weight to stay legible. */
+.view-title {
+  font-family: var(--font-dots);
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: 2rem;
-}
-
-@media (max-width: 768px) {
-  #root {
-    padding: 1.5rem 0;
-  }
-}
-
-@media (max-width: 480px) {
-  #root {
-    padding: 1rem 0;
-  }
-  
-  body {
-    font-size: 14px;
-  }
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, scale 0.15s;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--text-secondary);
-  border-radius: 4px;
+.button:hover {
+  border-color: var(--accent);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-primary);
+.button:active {
+  scale: 0.97;
 }
 
-/* Global Section Title Styles */
-.section-title {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1.2rem;
-  display: inline-block;
-  position: relative;
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--text));
+}
+
+.tech-list {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 64px;
+    --tabbar-height: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  body {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

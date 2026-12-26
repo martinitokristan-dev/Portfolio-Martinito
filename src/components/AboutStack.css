@@ -1,199 +1,30 @@
-.about-stack-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.about-card {
-    padding: 2.25rem;
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.about-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
 }
 
 .about-text {
-    color: var(--text-primary);
-    font-size: 0.875rem;
-    line-height: 1.7;
-    font-weight: 400;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 62ch;
 }
 
-.mt-4 {
-    margin-top: 1rem;
+.about-place {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
 }
 
-.stack-card {
-    padding: 2rem;
+.about-place svg {
+  color: var(--warm);
 }
 
-.stack-category {
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.category-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 0.6rem;
-    opacity: 0.8;
-}
-
-.tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-    gap: 1rem;
-    width: 100%;
-    justify-content: center;
-}
-
-@media (max-width: 480px) {
-    .tech-grid {
-        grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-        gap: 0.75rem;
-    }
-    
-    .tech-item {
-        padding: 0.8rem 0.5rem;
-    }
-    
-    .tech-icon {
-        font-size: 1.75rem;
-        margin-bottom: 0.6rem;
-    }
-    
-    .tech-name {
-        font-size: 0.75rem;
-    }
-    
-    .about-card {
-        padding: 1.5rem;
-        min-height: auto;
-    }
-    
-    .stack-card {
-        padding: 1.5rem;
-    }
-    
-    .category-label {
-        font-size: 0.75rem;
-    }
-}
-
-.tech-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 1rem 0.6rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: default;
-}
-
-.tech-item:hover {
-    background: rgba(255, 255, 0, 0.05);
-    /* Flash on hover */
-    border-color: var(--accent-color);
-    transform: translateY(-10px) scale(1.15) rotate(0deg);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-    animation-play-state: paused;
-    z-index: 10;
-}
-
-@keyframes chaosCrash {
-
-    0%,
-    100% {
-        transform: translateY(0) translateX(0) scale(1) rotate(0);
-    }
-
-    18% {
-        transform: translateY(var(--ry)) translateX(var(--rx)) scale(0.9) rotate(var(--rr));
-        /* Sharp Crash */
-        filter: brightness(1.2);
-    }
-
-    23% {
-        transform: translateY(calc(var(--ry) * 0.6)) translateX(calc(var(--rx) * 0.6)) scale(1.1) rotate(calc(var(--rr) * -0.5));
-        /* Impact Shake */
-    }
-
-    50% {
-        transform: translateY(-18px) translateX(calc(var(--rx) * -0.2)) scale(1.05) rotate(calc(var(--rr) * 0.1));
-        /* High Bounce */
-    }
-
-    78% {
-        transform: translateY(calc(var(--ry) * 0.9)) translateX(calc(var(--rx) * -0.7)) scale(0.95) rotate(calc(var(--rr) * -0.4));
-        /* Secondary Shuffle */
-    }
-}
-
-.tech-icon {
-    font-size: 2rem;
-    margin-bottom: 0.8rem;
-    color: var(--text-secondary);
-    transition: color 0.3s ease;
-}
-
-.tech-item:hover .tech-icon {
-    color: var(--accent-color);
-    transform: scale(1.1);
-}
-
-.tech-item:hover .tech-icon.react {
-    color: #61DAFB;
-}
-
-.tech-item:hover .tech-icon.js {
-    color: #F7DF1E;
-}
-
-.tech-item:hover .tech-icon.html {
-    color: #E34F26;
-}
-
-.tech-item:hover .tech-icon.css {
-    color: #1572B6;
-}
-
-.tech-item:hover .tech-icon.tailwind {
-    color: #06B6D4;
-}
-
-.tech-item:hover .tech-icon.node {
-    color: #339933;
-}
-
-.tech-item:hover .tech-icon.ts {
-    color: #3178C6;
-}
-
-.tech-item:hover .tech-icon.git {
-    color: #F05032;
-}
-
-.tech-item:hover .tech-icon.github {
-    color: #ffffff;
-}
-
-[data-theme='light'] .tech-item:hover .tech-icon.github {
-    color: #333;
-}
-
-.tech-name {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.tech-item:hover .tech-name {
-    color: var(--text-primary);
+@media (max-width: 860px) {
+  .about-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

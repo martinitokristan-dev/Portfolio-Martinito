@@ -1,125 +1,30 @@
 .footer {
-    width: 100%;
-    padding: 2.5rem 0;
-    margin-top: 1rem;
-    border-top: 1px solid var(--glass-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 1320px;
+  min-height: 90px;
+  margin: 0 auto;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem) calc(1rem + var(--tabbar-height));
+  color: var(--muted);
 }
 
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    text-align: center;
+.footer-links {
+  display: flex;
+  margin-right: -12px;
 }
 
-.social-links {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
+.footer-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  transition: color 0.2s;
 }
 
-.social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-    border: 1px solid var(--glass-border);
-}
-
-.social-icon:hover {
-    background: var(--accent-color);
-    color: white;
-    transform: translateY(-3px);
-    border-color: var(--accent-color);
-}
-
-.footer-by {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-primary);
-}
-
-.footer-by .highlight {
-    color: var(--accent-color);
-    font-weight: 700;
-}
-
-.footer-copy {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    opacity: 0.8;
-}
-
-.footer-status {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.5rem;
-}
-
-.heart-icon {
-    color: #ef4444;
-    font-size: 0.9rem;
-    animation: heartbeat 1.5s ease-in-out infinite;
-}
-
-@keyframes heartbeat {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-    }
-}
-
-@media (max-width: 768px) {
-    .footer {
-        padding: 2rem 0;
-    }
-    
-    .social-links {
-        gap: 0.75rem;
-    }
-    
-    .social-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 1.1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .footer {
-        padding: 1.75rem 0;
-    }
-    
-    .footer-by {
-        font-size: 0.9rem;
-    }
-    
-    .footer-copy {
-        font-size: 0.8rem;
-    }
-    
-    .footer-status {
-        font-size: 0.75rem;
-    }
-    
-    .social-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 1rem;
-    }
+.footer-links a:hover {
+  color: var(--accent);
 }

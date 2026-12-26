@@ -1,29 +1,24 @@
-import React from 'react';
+import { motion } from 'motion/react';
+import { TABS } from '../tabs';
 import './Navigation.css';
 
-const Navigation = () => {
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    };
-
-    return (
-        <nav className="navigation">
-            <div className="nav-links">
-                <button onClick={() => scrollToSection('about')} className="nav-link">
-                    About
-                </button>
-                <button onClick={() => scrollToSection('projects')} className="nav-link">
-                    Projects
-                </button>
-                <button onClick={() => scrollToSection('experience')} className="nav-link">
-                    Experience
-                </button>
-            </div>
-        </nav>
-    );
-};
+const Navigation = ({ tab }) => (
+  <nav className="tabs" aria-label="Sections">
+    {TABS.map(({ id, label, Icon }) => (
+      <a key={id} href={`#${id}`} className="tab" aria-current={tab === id ? 'true' : undefined}>
+        {tab === id && (
+          <motion.span
+            layoutId="tab-indicator"
+            className="tab-indicator"
+            style={{ borderRadius: 999 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+          />
+        )}
+        <Icon className="tab-icon" aria-hidden="true" />
+        <span className="tab-label">{label}</span>
+      </a>
+    ))}
+  </nav>
+);
 
 export default Navigation;

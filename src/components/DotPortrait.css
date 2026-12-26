@@ -1,0 +1,5 @@
+.dot-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 84 / 105;
+}

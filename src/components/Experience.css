@@ -1,179 +1,26 @@
-.experience-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    height: 100%;
-    padding: 1.75rem;
-    background: var(--card-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.jobs {
+  list-style: none;
 }
 
-.experience-container:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
+.job {
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.experience-header {
-    margin-bottom: 0.75rem;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.job h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
-/* Timeline Line */
-.experience-container::before {
-    display: none;
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  color: var(--warm);
 }
 
-.job-card {
-    position: relative;
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-    overflow: visible;
-}
-
-.job-card:last-child {
-    margin-bottom: 0;
-}
-
-.job-card::before {
-    display: none;
-}
-
-/* Timeline Dot */
-.job-card::after {
-    display: none;
-}
-
-.job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-    width: 100%;
-}
-
-.job-role {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    display: block;
-    /* Make role display block if needed, or keep inline */
-}
-
-.job-company {
-    font-size: 0.875rem;
-    color: var(--text-primary);
-    font-weight: 400;
-}
-
-.job-date {
-    position: static;
-    font-size: 0.8rem;
-    color: var(--text-primary);
-    background: transparent;
-    padding: 0;
-    border: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.job-desc {
-    color: var(--text-primary);
-    font-size: 0.875rem;
-    line-height: 1.6;
-    margin-top: 0.4rem;
-}
-
-.tags-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.6rem;
-}
-
-.tech-tag {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 12px;
-    background: rgba(56, 189, 248, 0.08);
-    /* Accent color low opacity */
-    color: var(--accent-color);
-    border: 1px solid rgba(56, 189, 248, 0.2);
-}
-
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 768px) {
-    .experience-container {
-        padding: 1.5rem;
-    }
-    
-    .experience-header {
-        font-size: 1.2rem;
-    }
-    
-    .job-card {
-        padding: 1rem;
-    }
-    
-    .job-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-    
-    .job-date {
-        white-space: normal;
-    }
-}
-
-@media (max-width: 480px) {
-    .experience-container {
-        padding: 1.25rem;
-    }
-    
-    .experience-header {
-        font-size: 1.1rem;
-    }
-    
-    .job-role {
-        font-size: 0.95rem;
-    }
-    
-    .job-company {
-        font-size: 0.8rem;
-    }
-    
-    .job-date {
-        font-size: 0.75rem;
-    }
-    
-    .job-desc {
-        font-size: 0.85rem;
-    }
-    
-    .tech-tag {
-        font-size: 0.7rem;
-        padding: 0.15rem 0.5rem;
-    }
+.job-text {
+  max-width: 62ch;
+  margin: 0.8rem 0 0.6rem;
 }

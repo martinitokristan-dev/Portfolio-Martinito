@@ -1,0 +1,51 @@
+.viewer {
+  width: min(94vw, 1400px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+
+.viewer::backdrop {
+  background: rgb(12 10 28 / 0.88);
+}
+
+.viewer-body {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.viewer-body img {
+  width: 100%;
+  max-height: calc(92vh - 64px);
+  object-fit: contain;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 64px;
+  padding: 0 0.75rem 0 1.25rem;
+}
+
+.viewer-bar span {
+  flex: 1;
+}
+
+.viewer-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+}
+
+.viewer-bar button:hover {
+  border-color: var(--accent);
+}

@@ -1,0 +1,52 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.contact-lead {
+  max-width: 44ch;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 1.4rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--surface);
+  resize: vertical;
+}
+
+.contact-form .button {
+  align-self: flex-start;
+}
+
+.contact-form .button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.contact-status {
+  min-height: 1.7em;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
