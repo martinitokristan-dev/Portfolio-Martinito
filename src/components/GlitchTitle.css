@@ -1,0 +1,35 @@
+.glitch {
+  position: relative;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: scaleX(1.35);
+  transform-origin: left;
+}
+
+.glitch-line {
+  display: block;
+}
+
+/* Holds the space; the bands on top are what you see. */
+.glitch-size {
+  display: block;
+  visibility: hidden;
+}
+
+.glitch-band {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(100deg, var(--text) 45%, var(--ice) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.glitch-block {
+  position: absolute;
+  background: var(--ice);
+}

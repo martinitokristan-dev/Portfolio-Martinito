@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import SectionTitle from './SectionTitle';
 import './Contact.css';
 
-const ENDPOINT = 'https://formsubmit.co/ajax/kristanmartinito2003@gmail.com';
+const INBOX = 'kristanmartinito2003@gmail.com';
+const ENDPOINT = `https://formsubmit.co/ajax/${INBOX}`;
 
 const Contact = () => {
   const [email, setEmail] = useState('');
@@ -17,11 +19,16 @@ const Contact = () => {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email, message, _subject: 'New Portfolio Message!' }),
       });
-      if (!response.ok) throw new Error(`Form service returned ${response.status}`);
+      // The service can answer 200 and still refuse, for example before the form is activated.
+      const reply = await response.json().catch(() => ({}));
+      if (!response.ok || String(reply.success) !== 'true') {
+        throw new Error(reply.message || `Form service returned ${response.status}`);
+      }
       setStatus('sent');
       setEmail('');
       setMessage('');
-    } catch {
+    } catch (error) {
+      console.error('Contact form:', error.message);
       setStatus('error');
     }
   };
@@ -31,7 +38,7 @@ const Contact = () => {
   return (
     <section id="contact" className="contact">
       <div>
-        <h2 className="view-title">Contact</h2>
+        <SectionTitle>Contact</SectionTitle>
         <p className="contact-lead">
           Tell me what you want to build, and I&apos;ll get back to you as soon as possible.
         </p>
@@ -61,7 +68,12 @@ const Contact = () => {
         </button>
         <p className="contact-status" role="status">
           {status === 'sent' && 'Message sent. Thanks for reaching out.'}
-          {status === 'error' && 'Your message wasn’t sent. Check your connection and send it again.'}
+          {status === 'error' && (
+            <>
+              Your message wasn&apos;t sent. Please email me at{' '}
+              <a href={`mailto:${INBOX}?body=${encodeURIComponent(message)}`}>{INBOX}</a> instead.
+            </>
+          )}
         </p>
       </form>
     </section>

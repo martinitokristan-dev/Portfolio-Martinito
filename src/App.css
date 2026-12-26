@@ -1,16 +1,26 @@
-.sections {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
-}
-
 .sections > section {
-  padding-block: clamp(3.5rem, 9vh, 6rem);
+  padding: clamp(3.5rem, 9vh, 6rem) var(--gutter);
   scroll-margin-top: calc(var(--header-height) - 2rem);
 }
 
 @media (max-width: 860px) {
   .sections > section {
     padding-block: 3rem;
+    scroll-margin-top: var(--header-height);
+  }
+}
+
+/* Set by softFade.js while scrolling. In the caption only the text fades, not its buttons. */
+[data-soft='self'],
+[data-soft='inside'] .caption-inner > div:first-child,
+[data-soft='inside'] .caption-inner > p {
+  opacity: var(--soft, 1);
+  translate: 0 var(--lift, 0);
+}
+
+@media print {
+  [data-soft] {
+    --soft: 1 !important;
+    --lift: 0px !important;
   }
 }

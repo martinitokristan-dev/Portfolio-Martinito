@@ -1,25 +1,26 @@
 import { FaMapMarkerAlt } from 'react-icons/fa';
 import Experience from './Experience';
+import SectionTitle from './SectionTitle';
 import './AboutStack.css';
 
 const AboutStack = () => (
   <section id="about">
-    <h2 className="view-title">About</h2>
+    <SectionTitle>About</SectionTitle>
     <div className="about-columns">
       <div>
         <div className="about-text">
           <p>
-            I am a 4th-year Bachelor of Science in Information Technology student at Father
-            Saturnino Urios University (FSUU), now in my last semester. I am starting my
-            internship at FSUU, where I am building an inventory system.
+            I&apos;m a 4th-year BS Information Technology student at Father Saturnino Urios
+            University (FSUU), now in my last semester. For my internship, I&apos;m building an
+            inventory system with my classmates.
           </p>
           <p>
-            I believe in learning slowly but surely, making consistent progress with each project I
-            build. I enjoy solving real-world problems through technology and turning creative ideas
-            into working applications.
+            I believe in learning slowly but surely. Every project teaches me something I can use
+            in the next one, and I like turning a real problem into an app people can open and use.
           </p>
           <p>
-            I also take on projects, so if you have an idea, send me a message.
+            I also take on projects, whether it&apos;s a simple website or a web-based game. If you
+            have an idea, send me a message.
           </p>
         </div>
         <p className="about-place">

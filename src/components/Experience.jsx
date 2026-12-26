@@ -2,32 +2,25 @@ import './Experience.css';
 
 const experiences = [
   {
-    role: 'Intern, Inventory System',
+    role: 'Full-Stack Developer Intern',
     company: 'Father Saturnino Urios University',
-    date: 'Final semester',
-    description: 'Starting my internship at FSUU, where I am building an inventory system for the university.',
+    date: '2027 - Present',
+    description: 'My classmates and I are building an inventory system for the university. I work on both the frontend and the backend, and I’m learning what it takes to build one system as a team.',
     tags: [],
   },
   {
-    role: 'Frontend Developer',
-    company: 'Portfolio Project',
-    date: '2023 - 2025',
-    description: 'Building modern and responsive web applications using React, NextJS, and ShadCN UI. Focused on creating seamless user experiences and high-performance interfaces.',
-    tags: ['React', 'NextJS', 'ShadCN UI', 'Tailwind'],
+    role: 'Full-Stack Developer, Freelance',
+    company: 'Client, personal and school projects',
+    date: '2025 - 2026',
+    description: 'I took on client projects, from simple static websites to web-based learning games. Agentic coding became a regular part of how I work: AI agents help me build faster, while I plan, review and test what goes live.',
+    tags: ['React', 'Next.js', 'Laravel', 'Supabase', 'Agentic coding'],
   },
   {
-    role: 'Full Stack Developer',
-    company: 'Web Solutions',
-    date: '2023 - 2025',
-    description: 'Developing robust full-stack applications with a focus on database management and real-time features using Supabase, PostgreSQL, and TiDB.',
-    tags: ['NextJS', 'Supabase', 'PostgreSQL', 'TiDB'],
-  },
-  {
-    role: 'Web Developer',
-    company: 'Learning & Building',
-    date: '2023 - 2025',
-    description: 'Implementing modern web standards and exploring the latest technologies in the React ecosystem to deliver scalable and maintainable codebases.',
-    tags: ['React', 'JavaScript', 'ShadCN UI', 'Git'],
+    role: 'Full-Stack Developer, Solo',
+    company: 'Personal and school projects',
+    date: '2024 - 2025',
+    description: 'This is where I learned the fundamentals. I built every project on my own, from the database to the last button. AI agents assisted me, but I made sure I understood the code before moving on.',
+    tags: ['React', 'JavaScript', 'MySQL', 'Git', 'Agentic coding'],
   },
 ];
 

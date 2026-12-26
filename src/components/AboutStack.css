@@ -20,7 +20,7 @@
 }
 
 .about-place svg {
-  color: var(--warm);
+  color: var(--accent);
 }
 
 @media (max-width: 860px) {

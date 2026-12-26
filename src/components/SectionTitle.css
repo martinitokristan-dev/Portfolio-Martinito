@@ -1,0 +1,19 @@
+.view-title {
+  position: relative;
+}
+
+.morph-canvas {
+  position: absolute;
+  visibility: hidden;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Either the canvas is seen or the real text, never both. */
+[data-morph='moving'] > .morph-canvas {
+  visibility: visible;
+}
+
+[data-morph='moving'] > :not(.morph-canvas) {
+  opacity: 0 !important;
+}

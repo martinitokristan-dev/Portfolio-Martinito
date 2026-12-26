@@ -2,6 +2,7 @@ import { FaReact, FaNodeJs, FaGithub, FaDatabase, FaNetworkWired } from 'react-i
 import {
   SiTailwindcss, SiTypescript, SiNextdotjs, SiSupabase, SiPostgresql, SiMysql, SiDjango, SiLaravel, SiShadcnui,
 } from 'react-icons/si';
+import SectionTitle from './SectionTitle';
 import './TechStack.css';
 
 const groups = [
@@ -27,7 +28,7 @@ const groups = [
 
 const TechStack = () => (
   <section id="stack">
-    <h2 className="view-title">Stack</h2>
+    <SectionTitle>Stack</SectionTitle>
     <div className="stack-groups">
       {groups.map(({ name, items }) => (
         <div key={name} className="stack-group">
